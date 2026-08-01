@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Retail Sales & Profitability Analysis | Supraja Boga</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <h2 class="logo">
+                <a href="../index.html">Supraja Boga</a>
+            </h2>
+
+            <ul class="nav-links">
+
+                <li><a href="../index.html#about">About</a></li>
+
+                <li><a href="retail-sales-analysis.html">Case Study</a></li>
+
+                <li><a href="../assets/Supraja_Boga_Resume.pdf">Resume</a></li>
+
+                <li><a href="../index.html#contact">Contact</a></li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- Hero Section -->
+
+<section class="case-hero">
+
+    <div class="case-text">
+
+        <p class="project-label">
+            BUSINESS ANALYTICS CASE STUDY
+        </p>
+
+        <h1>
+            Retail Sales & Profitability Analysis
+        </h1>
+
+        <p class="project-intro">
+
+            An end-to-end business analytics project analysing retail transaction data using SQLite, SQL and Power BI. The objective was to evaluate business performance, identify the factors affecting profitability, and develop actionable recommendations supported by data.
+
+        </p>
+
+        <div class="tech-stack">
+
+            <span>SQLite</span>
+
+            <span>SQL</span>
+
+            <span>Power BI</span>
+
+            <span>Excel</span>
+
+        </div>
+
+    </div>
+
+    <div class="case-image">
+
+        <img src="../images/Retail Dashboard.png"
+     alt="Retail Dashboard"
+     class="dashboard-image">
+
+    </div>
+
+</section>
+
+
+<section class="content-section">
+
+<h2>Project Snapshot</h2>
+
+<table class="project-table">
+
+<tr>
+<td><strong>Project Type</strong></td>
+<td>Business Analytics Case Study</td>
+</tr>
+
+<tr>
+<td><strong>Dataset</strong></td>
+<td>Sample Superstore (Kaggle)</td>
+</tr>
+
+<tr>
+<td><strong>Records Analysed</strong></td>
+<td>9,994 Retail Transactions</td>
+</tr>
+
+<tr>
+<td><strong>Tools</strong></td>
+<td>SQLite, SQL, Power BI, Excel</td>
+</tr>
+
+<tr>
+<td><strong>Dashboard</strong></td>
+<td>3 KPI Cards, 3 Slicers, 7 Interactive Visualisations</td>
+</tr>
+
+<tr>
+<td><strong>Objective</strong></td>
+<td>Identify opportunities to improve business profitability.</td>
+</tr>
+
+</table>
+
+</section>
+
+
+<!-- ===========================
+     Case Study Navigation
+=========================== -->
+
+<section class="content-section">
+
+    <h2>Case Study Navigation</h2>
+
+    <ul class="toc">
+
+        <li><a href="#summary">Executive Summary</a></li>
+
+        <li><a href="#problem">Business Problem</a></li>
+
+        <li><a href="#objectives">Project Objectives</a></li>
+
+        <li><a href="#questions">Business Questions</a></li>
+
+        <li><a href="#dataset">Dataset Overview</a></li>
+
+        <li><a href="#dictionary">Data Dictionary</a></li>
+
+        <li><a href="#tools">Tools & Technologies</a></li>
+
+        <li><a href="#methodology">Project Methodology</a></li>
+
+        <li><a href="#sql">SQL Analysis</a></li>
+
+        <li><a href="#dashboard">Business Performance Dashboard</a></li>
+
+        <li><a href="#insights">Key Insights</a></li>
+
+        <li><a href="#recommendations">Business Recommendations</a></li>
+
+        <li><a href="#reflection">Project Reflection</a></li>
+
+        <li><a href="#conclusion">Conclusion</a></li>
+
+    </ul>
+</section>
+
+
+
+<a href="YOUR_GITHUB_LINK" class="button">
+View SQL Code
+</a>
+
+
+<section class="kpi-section">
+
+<div class="kpi-card">
+
+<h2>$2.30M</h2>
+
+<p>Total Sales</p>
+
+</div>
+
+<div class="kpi-card">
+
+<h2>$286K</h2>
+
+<p>Total Profit</p>
+
+</div>
+
+<div class="kpi-card">
+
+<h2>12.47%</h2>
+
+<p>Profit Margin</p>
+
+</div>
+
+</section>
+
+
+
+<!-- ===========================
+     Executive Summary
+=========================== -->
+
+<section id="summary" class="content-section">
+
+    <h2>Executive Summary</h2>
+
+    <p>
+
+        Retail businesses generate thousands of transactions every day, making it difficult to identify the factors that influence profitability. While sales revenue provides an indication of business performance, it does not always reflect whether the business is operating efficiently or generating sustainable profits.
+
+    </p>
+
+    <p>
+
+        This project analyses 9,994 retail transactions from the Sample Superstore dataset using SQLite, SQL, and Power BI. The objective was to evaluate overall business performance, identify high and low performing product categories, understand the impact of discounts on profitability, compare regional performance, and investigate the causes of financial losses.
+
+    </p>
+
+    <p>
+
+        SQL was used to clean and analyse the dataset, while Power BI was used to develop an interactive dashboard that presents key business metrics and supports data-driven decision making. The analysis identified Technology as the highest-performing category, Furniture as the lowest-performing category by profit margin, discounts above 20% as a key contributor to declining profitability, and Texas as the largest loss-making state.
+
+    </p>
+
+    <p>
+
+        The project concludes with business recommendations aimed at improving pricing strategies, reducing unnecessary discounting, and prioritising operational improvements in underperforming regions.
+
+    </p>
+
+</section>
+
+<!-- ===========================
+     Business Problem
+=========================== -->
+
+<section id="problem" class="content-section">
+
+    <h2>Business Problem</h2>
+
+    <p>
+
+        Business leaders need reliable information to understand where profits are being generated and where losses are occurring. Although the company records strong sales across multiple regions and product categories, profitability varies considerably due to differences in pricing, discount strategies, and product performance.
+
+    </p>
+
+    <p>
+
+        Without analysing historical sales data, management cannot confidently determine which products should be promoted, which regions require attention, or whether discounting strategies are improving or reducing profitability.
+
+    </p>
+
+    <p>
+
+        This project addresses these challenges by analysing retail sales data to uncover profitability trends and provide practical recommendations that support better business decision-making.
+
+    </p>
+
+</section>
+
+<!-- ===========================
+     Project Objectives
+=========================== -->
+
+<section id="objectives" class="content-section">
+
+    <h2>Project Objectives</h2>
+
+    <ul class="objectives">
+
+        <li>Evaluate overall sales, profit, and profit margin.</li>
+
+        <li>Compare profitability across product categories.</li>
+
+        <li>Identify loss-making product sub-categories.</li>
+
+        <li>Analyse the relationship between discounts and average profit.</li>
+
+        <li>Compare business performance across sales regions.</li>
+
+        <li>Identify the highest loss-making states.</li>
+
+        <li>Investigate the products contributing to losses in Texas.</li>
+
+        <li>Develop data-driven recommendations to improve profitability.</li>
+
+    </ul>
+
+</section>
+
+<!-- ===========================
+     Business Questions
+=========================== -->
+
+<section id="questions" class="content-section">
+
+<h2>Business Questions</h2>
+
+<p>
+
+The analysis was designed to answer the following business questions:
+
+</p>
+
+<ol class="business-questions">
+
+<li>What is the company's overall sales, profit and profit margin?</li>
+
+<li>Which product categories generate the highest and lowest profits?</li>
+
+<li>Which product sub-categories are responsible for the largest financial losses?</li>
+
+<li>How does discounting affect average profit?</li>
+
+<li>Which sales regions perform best and worst?</li>
+
+<li>Which states contribute most to overall losses?</li>
+
+<li>Which products are responsible for losses in Texas?</li>
+
+<li>What actions can management take to improve profitability?</li>
+
+</ol>
+
+</section>
+
+<!-- ===========================
+     Dataset Overview
+=========================== -->
+
+<section id="dataset" class="content-section">
+
+    <h2>Dataset Overview</h2>
+
+    <p>
+
+        This project uses the <strong>Sample Superstore</strong> dataset obtained from Kaggle. The dataset contains retail sales transactions from a fictional office supplies company and is widely used for business analytics and data visualisation projects.
+
+    </p>
+
+    <p>
+
+        Each record represents a customer order and includes information about products, sales, profit, discounts, shipping details and geographical location. The dataset provides sufficient business information to evaluate profitability across products, customers and regions.
+
+    </p>
+
+    <table class="project-table">
+
+        <tr>
+            <td><strong>Dataset</strong></td>
+            <td>Sample Superstore</td>
+        </tr>
+
+        <tr>
+            <td><strong>Source</strong></td>
+            <td>Kaggle</td>
+        </tr>
+
+        <tr>
+            <td><strong>Total Records</strong></td>
+            <td>9,994</td>
+        </tr>
+
+        <tr>
+            <td><strong>File Format</strong></td>
+            <td>CSV</td>
+        </tr>
+
+        <tr>
+            <td><strong>Industry</strong></td>
+            <td>Retail</td>
+        </tr>
+
+    </table>
+
+</section>
+
+<!-- ===========================
+     Data Dictionary
+=========================== -->
+
+<section id="dictionary" class="content-section">
+
+<h2>Data Dictionary</h2>
+
+<table class="project-table">
+
+<tr>
+<th>Column</th>
+<th>Description</th>
+</tr>
+
+<tr>
+<td>Ship Mode</td>
+<td>Shipping method used to deliver the order.</td>
+</tr>
+
+<tr>
+<td>Segment</td>
+<td>Customer market segment.</td>
+</tr>
+
+<tr>
+<td>Country</td>
+<td>Country where the order was placed.</td>
+</tr>
+
+<tr>
+<td>City</td>
+<td>Customer city.</td>
+</tr>
+
+<tr>
+<td>State</td>
+<td>Customer state.</td>
+</tr>
+
+<tr>
+<td>Region</td>
+<td>Sales region.</td>
+</tr>
+
+<tr>
+<td>Category</td>
+<td>Main product category.</td>
+</tr>
+
+<tr>
+<td>Sub-Category</td>
+<td>Product sub-category.</td>
+</tr>
+
+<tr>
+<td>Sales</td>
+<td>Sales revenue.</td>
+</tr>
+
+<tr>
+<td>Quantity</td>
+<td>Number of units sold.</td>
+</tr>
+
+<tr>
+<td>Discount</td>
+<td>Discount applied to the order.</td>
+</tr>
+
+<tr>
+<td>Profit</td>
+<td>Profit earned from the transaction.</td>
+</tr>
+
+</table>
+
+</section>
+
+<!-- ===========================
+     Tools Used
+=========================== -->
+
+<section id="tools" class="content-section">
+
+<h2>Tools & Technologies</h2>
+
+<div class="tools-grid">
+
+<div class="tool-card">
+
+<h3>SQLite</h3>
+
+<p>
+
+Imported the raw CSV dataset, cleaned the data and prepared it for analysis.
+
+</p>
+
+</div>
+
+<div class="tool-card">
+
+<h3>SQL</h3>
+
+<p>
+
+Performed exploratory data analysis, calculated KPIs and answered key business questions.
+
+</p>
+
+</div>
+
+<div class="tool-card">
+
+<h3>Power BI</h3>
+
+<p>
+
+Designed an interactive dashboard with KPIs, slicers and visualisations to communicate insights.
+
+</p>
+
+</div>
+
+<div class="tool-card">
+
+<h3>Excel</h3>
+
+<p>
+
+Used for reviewing and validating the dataset before importing it into SQLite.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===========================
+     Project Methodology
+=========================== -->
+
+<section id="methodology" class="content-section">
+
+<h2>Project Methodology</h2>
+
+<p>
+
+The project followed a structured business analytics workflow to ensure that insights were generated from reliable, well-prepared data and communicated effectively through interactive reporting.
+
+</p>
+
+<div class="workflow">
+
+<div class="workflow-step">
+
+<h3>1</h3>
+
+<p>Data Collection</p>
+
+</div>
+
+<div class="workflow-step">
+
+<h3>2</h3>
+
+<p>Data Cleaning</p>
+
+</div>
+
+<div class="workflow-step">
+
+<h3>3</h3>
+
+<p>SQL Analysis</p>
+
+</div>
+
+<div class="workflow-step">
+
+<h3>4</h3>
+
+<p>Dashboard Development</p>
+
+</div>
+
+<div class="workflow-step">
+
+<h3>5</h3>
+
+<p>Business Insights</p>
+
+</div>
+
+<div class="workflow-step">
+
+<h3>6</h3>
+
+<p>Recommendations</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===========================
+     SQL Analysis
+=========================== -->
+
+<section id="sql" class="content-section">
+
+<h2>SQL Analysis</h2>
+
+<p>
+
+The dataset was analysed using SQL to answer key business questions related to sales performance, profitability, regional trends, discount strategies, and product performance. Each query was designed to support business decision-making rather than simply retrieve data.
+
+</p>
+
+</section>
+
+<section class="content-section">
+
+<h2>1. Overall Business Performance</h2>
+
+<h3>Business Question</h3>
+
+<p>
+
+How has the business performed overall in terms of sales and profitability?
+
+</p>
+
+<h3>SQL Query</h3>
+
+<pre><code>
+
+SELECT
+ROUND(SUM(sales),2) AS total_sales,
+ROUND(SUM(profit),2) AS total_profit
+FROM superstore_clean;
+
+</code></pre>
+
+<h3>Result</h3>
+
+<table class="project-table">
+
+<tr>
+
+<th>Total Sales</th>
+
+<th>Total Profit</th>
+
+</tr>
+
+<tr>
+
+<td>$2,297,200.86</td>
+
+<td>$286,397.02</td>
+
+</tr>
+
+</table>
+
+<h3>Business Insight</h3>
+
+<p>
+
+The business generated over <strong>$2.29 million</strong> in sales and <strong>$286,397</strong> in profit. While revenue is strong, further analysis is required to determine which products, regions, and discount strategies are driving or reducing profitability.
+
+</p>
+
+</section>
+
+<section class="content-section">
+
+<h2>2. Category Performance</h2>
+
+<h3>Business Question</h3>
+
+<p>
+
+Which product categories contribute the most to revenue and profit?
+
+</p>
+
+<h3>SQL Query</h3>
+
+<pre><code>
+
+SELECT
+category,
+ROUND(SUM(sales),2) AS total_sales,
+ROUND(SUM(profit),2) AS total_profit,
+ROUND((SUM(profit)/SUM(sales))*100,2) AS profit_margin
+FROM superstore_clean
+GROUP BY category
+ORDER BY total_profit DESC;
+
+</code></pre>
+
+<h3>Result</h3>
+
+<table class="project-table">
+
+<tr>
+
+<th>Category</th>
+
+<th>Sales</th>
+
+<th>Profit</th>
+
+<th>Margin</th>
+
+</tr>
+
+<tr>
+
+<td>Technology</td>
+
+<td>$836,154.03</td>
+
+<td>$145,454.95</td>
+
+<td>17.40%</td>
+
+</tr>
+
+<tr>
+
+<td>Office Supplies</td>
+
+<td>$719,047.03</td>
+
+<td>$122,490.80</td>
+
+<td>17.04%</td>
+
+</tr>
+
+<tr>
+
+<td>Furniture</td>
+
+<td>$741,999.80</td>
+
+<td>$18,451.27</td>
+
+<td>2.49%</td>
+
+</tr>
+
+</table>
+
+<h3>Business Insight</h3>
+
+<p>
+
+Technology generated the highest profit despite similar sales to the other categories. Furniture produced strong revenue but delivered the lowest profit margin, indicating pricing or cost issues that require further investigation.
+
+</p>
+
+</section>
+
+<section class="content-section">
+
+<h2>3. Loss-Making Product Sub-Categories</h2>
+
+<h3>Business Question</h3>
+
+<p>
+
+Which product sub-categories contribute the greatest financial losses?
+
+</p>
+
+<h3>SQL Query</h3>
+
+<pre><code>
+
+SELECT
+sub_category,
+ROUND(SUM(sales),2) AS sales,
+ROUND(SUM(profit),2) AS profit
+FROM superstore_clean
+GROUP BY sub_category
+ORDER BY profit ASC;
+
+</code></pre>
+
+<h3>Top Loss-Making Sub-Categories</h3>
+
+<table class="project-table">
+
+<tr>
+
+<th>Sub-Category</th>
+
+<th>Profit</th>
+
+</tr>
+
+<tr>
+
+<td>Binders</td>
+
+<td>-$14,705.07</td>
+
+</tr>
+
+<tr>
+
+<td>Appliances</td>
+
+<td>-$6,147.22</td>
+
+</tr>
+
+<tr>
+
+<td>Furnishings</td>
+
+<td>-$3,312.68</td>
+
+</tr>
+
+<tr>
+
+<td>Machines</td>
+
+<td>-$2,666.84</td>
+
+</tr>
+
+<tr>
+
+<td>Chairs</td>
+
+<td>-$2,515.65</td>
+
+</tr>
+
+</table>
+
+<h3>Business Insight</h3>
+
+<p>
+
+Several sub-categories generated consistent losses despite recording sales. Binders produced the largest financial loss, suggesting that pricing, discounts, or procurement costs should be reviewed.
+
+</p>
+
+</section>
+
+<section class="content-section">
+
+<h2>3. Loss-Making Product Sub-Categories</h2>
+
+<h3>Business Question</h3>
+
+<p>
+
+Which product sub-categories contribute the greatest financial losses?
+
+</p>
+
+<h3>SQL Query</h3>
+
+<pre><code>
+
+SELECT
+sub_category,
+ROUND(SUM(sales),2) AS sales,
+ROUND(SUM(profit),2) AS profit
+FROM superstore_clean
+GROUP BY sub_category
+ORDER BY profit ASC;
+
+</code></pre>
+
+<h3>Top Loss-Making Sub-Categories</h3>
+
+<table class="project-table">
+
+<tr>
+
+<th>Sub-Category</th>
+
+<th>Profit</th>
+
+</tr>
+
+<tr>
+
+<td>Binders</td>
+
+<td>-$14,705.07</td>
+
+</tr>
+
+<tr>
+
+<td>Appliances</td>
+
+<td>-$6,147.22</td>
+
+</tr>
+
+<tr>
+
+<td>Furnishings</td>
+
+<td>-$3,312.68</td>
+
+</tr>
+
+<tr>
+
+<td>Machines</td>
+
+<td>-$2,666.84</td>
+
+</tr>
+
+<tr>
+
+<td>Chairs</td>
+
+<td>-$2,515.65</td>
+
+</tr>
+
+</table>
+
+<h3>Business Insight</h3>
+
+<p>
+
+Several sub-categories generated consistent losses despite recording sales. Binders produced the largest financial loss, suggesting that pricing, discounts, or procurement costs should be reviewed.
+
+</p>
+
+</section>
+
+<section class="content-section">
+
+<h2>5. Regional Performance</h2>
+
+<h3>Business Question</h3>
+
+<p>
+
+Which regions contribute the most to sales and profit?
+
+</p>
+
+<h3>SQL Query</h3>
+
+<pre><code>
+
+SELECT
+region,
+ROUND(SUM(sales),2) AS total_sales,
+ROUND(SUM(profit),2) AS total_profit,
+ROUND((SUM(profit)/SUM(sales))*100,2) AS profit_margin
+FROM superstore_clean
+GROUP BY region
+ORDER BY total_profit DESC;
+
+</code></pre>
+
+<h3>Result</h3>
+
+<table class="project-table">
+
+<tr>
+<th>Region</th>
+<th>Sales</th>
+<th>Profit</th>
+<th>Margin</th>
+</tr>
+
+<tr>
+<td>West</td>
+<td>$725,457.82</td>
+<td>$108,418.45</td>
+<td>14.94%</td>
+</tr>
+
+<tr>
+<td>East</td>
+<td>$678,781.24</td>
+<td>$91,522.78</td>
+<td>13.48%</td>
+</tr>
+
+<tr>
+<td>South</td>
+<td>$391,721.91</td>
+<td>$46,749.43</td>
+<td>11.93%</td>
+</tr>
+
+<tr>
+<td>Central</td>
+<td>$501,239.89</td>
+<td>$39,706.36</td>
+<td>7.92%</td>
+</tr>
+
+</table>
+
+<h3>Business Insight</h3>
+
+<p>
+
+The West region delivered the highest sales and profit, while the Central region recorded the lowest profit margin despite generating over $500,000 in sales. This suggests that the Central region has opportunities to improve profitability through pricing, product mix, or operational efficiency.
+
+</p>
+
+</section>
+
+<section class="content-section">
+
+<h2>6. Top Loss-Making States</h2>
+
+<h3>Business Question</h3>
+
+<p>
+
+Which states contribute the greatest financial losses?
+
+</p>
+
+<h3>SQL Query</h3>
+
+<pre><code>
+
+SELECT
+state,
+ROUND(SUM(sales),2) AS total_sales,
+ROUND(SUM(profit),2) AS total_profit,
+ROUND((SUM(profit)/SUM(sales))*100,2) AS profit_margin
+FROM superstore_clean
+GROUP BY state
+HAVING SUM(profit) < 0
+ORDER BY total_profit ASC;
+
+</code></pre>
+
+<h3>Result</h3>
+
+<table class="project-table">
+
+<tr>
+<th>State</th>
+<th>Profit</th>
+<th>Margin</th>
+</tr>
+
+<tr><td>Texas</td><td>-$25,729.36</td><td>-15.12%</td></tr>
+<tr><td>Ohio</td><td>-$16,971.38</td><td>-21.69%</td></tr>
+<tr><td>Pennsylvania</td><td>-$15,559.96</td><td>-13.35%</td></tr>
+<tr><td>Illinois</td><td>-$12,607.89</td><td>-15.73%</td></tr>
+<tr><td>North Carolina</td><td>-$7,490.91</td><td>-13.47%</td></tr>
+
+</table>
+
+<h3>Business Insight</h3>
+
+<p>
+
+Texas generated the largest financial loss despite producing strong sales. This suggests that revenue alone is not an indicator of business success, and that pricing strategies, discounts, or product mix should be reviewed in this market.
+
+</p>
+
+</section>
+
+<section class="content-section">
+
+<h2>7. Products Driving Losses in Texas</h2>
+
+<h3>Business Question</h3>
+
+<p>
+
+Which product sub-categories contribute most to the losses in Texas?
+
+</p>
+
+<h3>SQL Query</h3>
+
+<pre><code>
+
+SELECT
+sub_category,
+ROUND(SUM(sales),2) AS sales,
+ROUND(SUM(profit),2) AS profit
+FROM superstore_clean
+WHERE state='Texas'
+GROUP BY sub_category
+ORDER BY profit ASC;
+
+</code></pre>
+
+<h3>Result</h3>
+
+<table class="project-table">
+
+<tr>
+<th>Sub-Category</th>
+<th>Profit</th>
+</tr>
+
+<tr><td>Binders</td><td>-$14,705.07</td></tr>
+<tr><td>Appliances</td><td>-$6,147.22</td></tr>
+<tr><td>Furnishings</td><td>-$3,312.68</td></tr>
+<tr><td>Machines</td><td>-$2,666.84</td></tr>
+<tr><td>Chairs</td><td>-$2,515.65</td></tr>
+
+</table>
+
+<h3>Business Insight</h3>
+
+<p>
+
+The analysis shows that a small number of product sub-categories account for a significant proportion of losses in Texas. Rather than applying broad cost-cutting measures, management should investigate pricing, supplier costs, and discount policies for these specific products.
+
+</p>
+
+</section>
+
+<!-- ===========================
+     Dashboard
+=========================== -->
+
+<section id="dashboard" class="content-section">
+
+    <h2> Business Performance Dashboard</h2>
+
+    <p>
+
+Following the SQL analysis, a business performance dashboard developed using Power BI to present key sales, profit and regional insights in a clear, executive-friendly format. The dashboard summarises sales performance, profitability, regional trends and the impact of discounts, enabling business stakeholders to quickly understand the analysis and support data-driven decision-making.
+
+    </p>
+
+    <img src="../images/Retail Dashboard.png"
+     alt="Retail Dashboard"
+     class="dashboard-image">
+
+</section>
+
+<!-- ===========================
+     Dashboard Highlights
+=========================== -->
+
+<section class="content-section">
+
+<h2>Dashboard Highlights</h2>
+
+<div class="tools-grid">
+
+<div class="tool-card">
+
+<h3>Executive KPIs</h3>
+
+<p>
+
+Summarises Total Sales, Total Profit and Profit Margin, providing a quick overview of overall business performance.
+
+</p>
+
+</div>
+
+<div class="tool-card">
+
+<h3>Business Filters</h3>
+
+<p>
+
+The Power BI dashboard includes slicers for Region, Category and Segment, allowing business users to analyse performance from different perspectives within Power BI Desktop.
+
+</p>
+
+</div>
+
+<div class="tool-card">
+
+<h3>Performance Analysis</h3>
+
+<p>
+
+Visualisations compare category profitability, regional performance, discount impact and the highest loss-making states to identify areas requiring attention.
+
+</p>
+
+</div>
+
+<div class="tool-card">
+
+<h3>Business Insights</h3>
+
+<p>
+
+Presents the results of the analysis in a clear and structured format, supporting data-driven business decisions and identifying opportunities to improve profitability.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===========================
+     Dashboard Visuals
+=========================== -->
+
+<section class="content-section">
+
+<h2>Dashboard Components</h2>
+
+<table class="project-table">
+
+<tr>
+<th>Visual</th>
+<th>Purpose</th>
+</tr>
+
+<tr>
+<td>Total Sales KPI</td>
+<td>Displays overall sales revenue.</td>
+</tr>
+
+<tr>
+<td>Total Profit KPI</td>
+<td>Shows total profit generated.</td>
+</tr>
+
+<tr>
+<td>Profit Margin KPI</td>
+<td>Measures business profitability.</td>
+</tr>
+
+<tr>
+<td>Category Performance</td>
+<td>Compares sales and profit across product categories.</td>
+</tr>
+
+<tr>
+<td>Regional Performance</td>
+<td>Compares business performance by region.</td>
+</tr>
+
+<tr>
+<td>Discount vs Average Profit</td>
+<td>Shows how increasing discounts affect profitability.</td>
+</tr>
+
+<tr>
+<td>Top Loss-Making States</td>
+<td>Highlights states requiring management attention.</td>
+</tr>
+
+<tr>
+<td>Texas Product Analysis</td>
+<td>Identifies products contributing to losses in Texas.</td>
+</tr>
+
+<tr>
+<td>Slicers</td>
+<td>Allow users to filter by Region, Category and Segment.</td>
+</tr>
+
+</table>
+
+</section>
+
+<!-- ===========================
+     Key Insights
+=========================== -->
+
+<section id="insights" class="content-section">
+
+<h2>Key Insights</h2>
+
+<div class="tools-grid">
+
+<div class="tool-card">
+
+<h3>$2.30M Sales</h3>
+
+<p>
+
+The business generated strong revenue across all regions, indicating healthy customer demand.
+
+</p>
+
+</div>
+
+<div class="tool-card">
+
+<h3>Technology Leads</h3>
+
+<p>
+
+Technology delivered the highest profit and strongest profit margin among all product categories.
+
+</p>
+
+</div>
+
+<div class="tool-card">
+
+<h3>Furniture Underperformed</h3>
+
+<p>
+
+Furniture generated substantial sales but produced a significantly lower profit margin than the other categories.
+
+</p>
+
+</div>
+
+<div class="tool-card">
+
+<h3>Discount Risk</h3>
+
+<p>
+
+Discounts above 20% consistently reduced profitability, with average profits becoming negative at higher discount levels.
+
+</p>
+
+</div>
+
+<div class="tool-card">
+
+<h3>West Region</h3>
+
+<p>
+
+The West region achieved the highest sales and overall profitability.
+
+</p>
+
+</div>
+
+<div class="tool-card">
+
+<h3>Texas Losses</h3>
+
+<p>
+
+Texas recorded the largest financial loss, making it the highest priority region for further investigation.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===========================
+     Business Recommendations
+=========================== -->
+
+<section id="recommendations" class="content-section">
+
+<h2>Business Recommendations</h2>
+
+<p>
+
+Based on the analysis, the following recommendations could help improve overall business profitability.
+
+</p>
+
+<div class="tools-grid">
+
+<div class="tool-card">
+
+<h3>Review Discount Strategy</h3>
+
+<p>
+
+Limit discounts above 20% unless supported by a clear business objective. Introduce approval processes for high-value discounts and regularly monitor their impact on profit margins.
+
+</p>
+
+</div>
+
+<div class="tool-card">
+
+<h3>Improve Furniture Profitability</h3>
+
+<p>
+
+Review pricing, supplier costs and product mix within the Furniture category. Focus on improving margins while maintaining competitive pricing.
+
+</p>
+
+</div>
+
+<div class="tool-card">
+
+<h3>Investigate Texas Performance</h3>
+
+<p>
+
+Conduct a detailed review of pricing, customer demand and operational costs in Texas to identify the factors contributing to persistent losses.
+
+</p>
+
+</div>
+
+<div class="tool-card">
+
+<h3>Monitor Product Performance</h3>
+
+<p>
+
+Regularly track the profitability of underperforming product sub-categories such as Binders, Appliances and Furnishings to support better inventory and pricing decisions.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===========================
+     Skills Demonstrated
+=========================== -->
+
+<section class="content-section">
+
+<h2>Skills Demonstrated</h2>
+
+<div class="skills-container">
+
+<div class="skill-card">SQLite</div>
+
+<div class="skill-card">SQL</div>
+
+<div class="skill-card">Data Cleaning</div>
+
+<div class="skill-card">Exploratory Data Analysis</div>
+
+<div class="skill-card">Business Analysis</div>
+
+<div class="skill-card">Data Visualisation</div>
+
+<div class="skill-card">Power BI</div>
+
+<div class="skill-card">Dashboard Design</div>
+
+<div class="skill-card">KPI Development</div>
+
+<div class="skill-card">Business Storytelling</div>
+
+<div class="skill-card">Business Recommendations</div>
+
+<div class="skill-card">Analytical Thinking</div>
+
+</div>
+
+</section>
+
+<!-- ===========================
+     Project Reflection
+=========================== -->
+
+<section id="reflection" class="content-section">
+
+<h2>Project Reflection</h2>
+
+<p>
+
+This project demonstrates the complete business analytics lifecycle, from importing and cleaning raw data to analysing business performance with SQL and presenting insights through an interactive Power BI dashboard. Rather than focusing only on visualisation, the project emphasises understanding the business problem, answering key business questions and translating analytical findings into practical recommendations.
+
+</p>
+
+<p>
+
+If this project were expanded using real organisational data, additional analysis such as customer segmentation, sales forecasting, inventory optimisation and profitability prediction could provide deeper insights and further support strategic decision-making.
+
+</p>
+
+</section>
+
+
+<!-- ===========================
+     Conclusion
+=========================== -->
+
+<section id="conclusion" class="content-section">
+
+<h2>Conclusion</h2>
+
+<p>
+
+This project successfully analysed retail sales performance using SQLite, SQL and Power BI to identify the key drivers of profitability. The findings highlighted significant differences in product performance, regional profitability and the impact of discounting on business outcomes. By combining technical analysis with business interpretation, the project demonstrates the ability to transform raw data into meaningful insights that support informed business decisions.
+
+</p>
+
+</section>
+
+<footer>
+
+<p>
+
+© 2026 Supraja Boga | Business Analyst Portfolio
+
+</p>
+
+</footer>
+
+</body>
+
+</html>
+
